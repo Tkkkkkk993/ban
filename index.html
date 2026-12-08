@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#202326"><title>火影忍者 · Ban 位投票</title>
+<link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./style.css">
+<script defer src="./catalog.js"></script><script defer src="./app.js"></script>
+</head>
+<body>
+<header class="mast"><div class="shell top"><div class="brand"><img src="./icon.svg" alt=""><h1>火影忍者<span>Ban 位投票</span></h1></div>
+<label class="player" for="player">玩家昵称<input id="player" maxlength="24" placeholder="填写群昵称" autocomplete="nickname"></label></div></header>
+<main class="shell">
+<section class="gallery" aria-label="忍者选择">
+<div class="tools"><div class="tabs" role="group" aria-label="浏览范围">
+<button id="all" aria-pressed="true">忍者图鉴 <span id="total"></span></button>
+<button id="picked" aria-pressed="false">我的 Ban 位 <span id="picked-count">0</span></button>
+</div>
+<label class="search"><span class="glass" aria-hidden="true"></span><input id="search" type="search" placeholder="搜索忍者、形态或编号" aria-label="搜索忍者、形态或编号" enterkeyhint="search"></label></div>
+<div class="scroll" id="scroll"><div id="cards" class="cards"></div><p id="empty" hidden></p></div>
+<div class="pager"><span id="summary"></span><nav aria-label="翻页"><button id="prev" aria-label="上一页">‹</button><span id="page"></span><button id="next" aria-label="下一页">›</button></nav></div>
+</section>
+</main>
+<footer><div class="shell bottom"><div class="selection"><strong>已选 <b id="count">0</b> 个忍者</strong><small id="hint" role="status">点击头像加入或移出 Ban 名单</small></div><button id="copy" class="primary" disabled><i class="copy-icon" aria-hidden="true"></i>复制投票文本</button></div></footer>
+<dialog id="manual" aria-labelledby="manual-title"><h2 id="manual-title">复制投票文本</h2><p>请长按文本，选择「全选」并复制到群聊。</p><textarea readonly id="vote-text" aria-label="完整投票文本"></textarea><button id="close">关闭</button></dialog>
+<noscript>请启用 JavaScript 以选择忍者并生成投票文本。</noscript>
+</body></html>
