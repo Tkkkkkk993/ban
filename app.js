@@ -17,7 +17,10 @@ function readDraft() {
     if (!draft) return;
     if (typeof draft.name === "string") $("player").value = draft.name.slice(0, 24);
     if (Array.isArray(draft.ids)) {
-      for (const id of draft.ids) if (catalog.has(id)) selected.add(id);
+      for (const savedId of draft.ids) {
+        const id = savedId === "大蛇丸【百战】" ? "大蛇丸【传说中的三忍】" : savedId;
+        if (catalog.has(id)) selected.add(id);
+      }
     }
   } catch { /* 私密浏览或损坏草稿同样可以继续投票。 */ }
 }
