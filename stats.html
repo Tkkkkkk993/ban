@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>接龙统计 · 火影 Ban 位投票</title>
+<link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./style.css?v=3daa8309fc2b">
+<script defer src="./catalog.js?v=91b7992b24ac"></script><script defer src="./vendor/fflate-0.8.2.js"></script><script defer src="./stats.js?v=787c182fe6b6"></script>
+</head>
+<body class="stats">
+<header class="mast"><div class="shell top"><h1>接龙统计</h1><a href="./index.html">返回投票</a></div></header>
+<main class="shell">
+<section><h2>导入本轮接龙</h2>
+<p>选择腾讯文档导出的 CSV 或 XLSX，文件只在当前浏览器处理。每次导入整份接龙，结果会按新文件重新计算。</p>
+<label for="sheet">接龙文件</label> <input id="sheet" type="file" accept=".csv,.xlsx,.txt">
+<details><summary>直接粘贴表格或投票文本</summary>
+<textarea id="source" aria-label="粘贴表格或完整投票文本" placeholder="复制接龙表格中包含投票的整列或相邻几列，也可粘贴多人的完整投票"></textarea><button id="parse">统计这段内容</button></details>
+<p id="status" role="status"></p><details id="issues" hidden><summary id="issue-count"></summary><ul id="issue-list"></ul></details>
+</section>
+<section id="results" hidden><h2>Ban 位排名</h2><p id="totals"></p>
+<div class="actions"><button id="copy-result">复制统计结果</button><button id="download">下载桌面版投票 TXT</button></div>
+<textarea id="copy-fallback" aria-label="可手动复制的统计结果" readonly hidden></textarea>
+<table><thead><tr><th>排名</th><th>忍者</th><th>票数</th><th>投票人</th></tr></thead><tbody id="ranks"></tbody></table></section>
+</main></body></html>
