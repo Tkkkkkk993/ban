@@ -3,6 +3,11 @@
 const $ = id => document.getElementById(id);
 const PAGE_SIZE = 48;
 const STORAGE = "naruto-ban-ballot-v1";
+const renamedIds = new Map([
+  ["大蛇丸【百战】", "大蛇丸【传说中的三忍】"],
+  ["99393_Portrait", "大野木【忍界大战】"],
+  ["千手柱间【侠隐江湖", "千手柱间【侠隐江湖】"],
+]);
 const catalog = new Map(NINJAS.map(ninja => [ninja.id, ninja]));
 const selected = new Set();
 const searchKey = text => text.normalize("NFKC").toLowerCase();
@@ -18,7 +23,7 @@ function readDraft() {
     if (typeof draft.name === "string") $("player").value = draft.name.slice(0, 24);
     if (Array.isArray(draft.ids)) {
       for (const savedId of draft.ids) {
-        const id = savedId === "大蛇丸【百战】" ? "大蛇丸【传说中的三忍】" : savedId;
+        const id = catalog.has(savedId) ? savedId : renamedIds.get(savedId);
         if (catalog.has(id)) selected.add(id);
       }
     }
